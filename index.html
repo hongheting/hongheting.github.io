@@ -5,12 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="Hong Heting — PhD student at the School of Environmental Science and Engineering, Huazhong University of Science and Technology. Research on biofouling and antifouling coatings." />
   <title>Hong Heting · Academic Homepage</title>
-  <link rel="stylesheet" href="css/style.css?v=20261126a" />
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=20261201a" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  
   <header class="site-header">
     <div class="nav-inner">
       <a class="nav-brand" href="#top" id="nav-brand">Hong Heting</a>
@@ -25,7 +28,7 @@
           <li><a href="#awards">Awards</a></li>
           <li><a href="#credentials">Certificates</a></li>
           <li><a href="#media">YouTube</a></li>
-          <li><a href="#cv-contact">CV & Contact</a></li>
+          <li><a href="#cv-contact">CV &amp; Contact</a></li>
           <li><a href="tools.html">Research Tools</a></li>
         </ul>
       </nav>
@@ -33,153 +36,148 @@
   </header>
 
   <main id="main">
-    
-    
+
     <section class="hero" id="top" aria-labelledby="name-zh">
-      <div class="avatar-wrap">
-        <img id="avatar" src="assets/avatar.jpg" alt="Hong Heting" width="112" height="112" />
-      </div>
       <div class="hero-text" id="about">
+        <div class="tagline" id="tagline"></div>
         <h1 id="name-zh">Hong Heting</h1>
         <p class="name-en" id="name-en">Hong Heting</p>
         <p class="title" id="title-zh">PhD Student, School of Environmental Science and Engineering, Huazhong University of Science and Technology</p>
         <p class="title-en" id="title-en"></p>
-        <div class="tagline" id="tagline"></div>
         <p class="bio" id="bio-zh"></p>
         <p class="bio bio-en" id="bio-en"></p>
       </div>
-    </section>
-
-    
-    <section id="research" aria-labelledby="research-title">
-      <h2 class="section-title" id="research-title">
-        Research Interests
-      </h2>
-      <div class="interest-grid" id="interest-list">
-        
+      <div class="avatar-wrap">
+        <img id="avatar" src="assets/avatar.jpg" alt="Hong Heting" width="240" height="300" />
       </div>
     </section>
 
-    
+    <section id="research" aria-labelledby="research-title">
+      <div class="section-head">
+        <h2 class="section-title" id="research-title">Research Interests</h2>
+      </div>
+      <div class="section-body">
+        <div class="interest-grid" id="interest-list"></div>
+      </div>
+    </section>
+
     <section id="projects" aria-labelledby="projects-title">
-      <h2 class="section-title" id="projects-title">
-        Projects
-      </h2>
-      <h3 class="subsection-title">As Principal Investigator</h3>
-      <ul class="pub-list" id="project-hosted-list">
-      </ul>
-      <h3 class="subsection-title">As Participant</h3>
-      <ul class="pub-list" id="project-participated-list">
-      </ul>
+      <div class="section-head">
+        <h2 class="section-title" id="projects-title">Projects</h2>
+      </div>
+      <div class="section-body">
+        <h3 class="subsection-title">As Principal Investigator</h3>
+        <ul class="pub-list" id="project-hosted-list"></ul>
+        <h3 class="subsection-title">As Participant</h3>
+        <ul class="pub-list" id="project-participated-list"></ul>
+      </div>
     </section>
 
     <section id="publications" aria-labelledby="pub-title">
-      <h2 class="section-title" id="pub-title">
-        Publications
-      </h2>
-      <ul class="pub-list" id="pub-list">
-        
-      </ul>
-    </section>
-
-    
-    <section id="patents" aria-labelledby="patent-title">
-      <h2 class="section-title" id="patent-title">
-        Patents
-      </h2>
-      <ul class="pub-list" id="patent-list">
-        
-      </ul>
-    </section>
-
-    
-    <section id="conferences" aria-labelledby="conf-title">
-      <h2 class="section-title" id="conf-title">
-        Conferences &amp; Talks
-      </h2>
-      <div class="talk-list" id="talk-list">
-        
+      <div class="section-head">
+        <h2 class="section-title" id="pub-title">Publications</h2>
+      </div>
+      <div class="section-body">
+        <ul class="pub-list" id="pub-list"></ul>
       </div>
     </section>
 
-    
+    <section id="patents" aria-labelledby="patent-title">
+      <div class="section-head">
+        <h2 class="section-title" id="patent-title">Patents</h2>
+      </div>
+      <div class="section-body">
+        <ul class="pub-list" id="patent-list"></ul>
+      </div>
+    </section>
+
+    <section id="conferences" aria-labelledby="conf-title">
+      <div class="section-head">
+        <h2 class="section-title" id="conf-title">Conferences &amp; Talks</h2>
+      </div>
+      <div class="section-body">
+        <div class="talk-list" id="talk-list"></div>
+      </div>
+    </section>
+
     <section id="education" aria-labelledby="edu-title">
-      <h2 class="section-title" id="edu-title">
-        Education
-      </h2>
-      <ul class="edu-list" id="edu-list"></ul>
+      <div class="section-head">
+        <h2 class="section-title" id="edu-title">Education</h2>
+      </div>
+      <div class="section-body">
+        <ul class="edu-list" id="edu-list"></ul>
+      </div>
     </section>
 
-    
     <section id="awards" aria-labelledby="award-title">
-      <h2 class="section-title" id="award-title">
-        Honors &amp; Awards
-      </h2>
-      <ul class="award-list" id="award-list">
-        
-      </ul>
+      <div class="section-head">
+        <h2 class="section-title" id="award-title">Honors &amp; Awards</h2>
+      </div>
+      <div class="section-body">
+        <ul class="award-list" id="award-list"></ul>
+      </div>
     </section>
 
-    
     <section id="credentials" aria-labelledby="credentials-title">
-      <h2 class="section-title" id="credentials-title">
-        Certificates &amp; Languages
-      </h2>
-      <h3 class="subsection-title" id="certs-title">Skills & Certificates</h3>
-      <ul class="credential-list" id="certificate-list">
-        
-      </ul>
-      <h3 class="subsection-title" id="english-title">English Proficiency</h3>
-      <ul class="credential-list" id="english-list">
-        
-      </ul>
+      <div class="section-head">
+        <h2 class="section-title" id="credentials-title">Certificates &amp; Languages</h2>
+      </div>
+      <div class="section-body">
+        <h3 class="subsection-title" id="certs-title">Skills &amp; Certificates</h3>
+        <ul class="credential-list" id="certificate-list"></ul>
+        <h3 class="subsection-title" id="english-title">English Proficiency</h3>
+        <ul class="credential-list" id="english-list"></ul>
+      </div>
     </section>
 
-    
     <section id="media" aria-labelledby="media-title">
-      <h2 class="section-title" id="media-title">
-        YouTube
-      </h2>
-      <div class="contact-card">
-        <div class="media-flex">
-          <img class="media-logo" src="assets/youtube-logo.png" alt="Clean Surface Institute channel logo" width="84" height="84" />
-          <div>
-            <p><strong>Clean Surface Institute</strong> — my English-language science channel about biofouling and antifouling coatings. Real experiments from the lab, always with a control sample, explained in under five minutes. New video every Saturday.</p>
-            <p><em>Keeping every surface clean — with science.</em></p>
+      <div class="section-head">
+        <h2 class="section-title" id="media-title">YouTube</h2>
+      </div>
+      <div class="section-body">
+        <div class="contact-card">
+          <div class="media-flex">
+            <img class="media-logo" src="assets/youtube-logo.png" alt="Clean Surface Institute channel logo" width="84" height="84" />
+            <div>
+              <p><strong>Clean Surface Institute</strong> — my English-language science channel about biofouling and antifouling coatings. Real experiments from the lab, always with a control sample, explained in under five minutes. New video every Saturday.</p>
+              <p><em>Keeping every surface clean — with science.</em></p>
+            </div>
           </div>
-        </div>
-        <div class="contact-actions">
-          <a class="btn btn-primary is-disabled" id="link-youtube" href="#" aria-disabled="true" target="_blank" rel="noopener noreferrer">Watch on YouTube · @CleanSurfaceLab</a>
+          <div class="contact-actions">
+            <a class="btn btn-primary is-disabled" id="link-youtube" href="#" aria-disabled="true" target="_blank" rel="noopener noreferrer">Watch on YouTube · @CleanSurfaceLab</a>
+          </div>
         </div>
       </div>
     </section>
 
     <section id="cv-contact" aria-labelledby="contact-title">
-      <h2 class="section-title" id="contact-title">
-        CV &amp; Contact
-      </h2>
-      <div class="contact-card">
-        <ul class="contact-list">
-          <li>
-            <span class="contact-label">Email</span>
-            <a id="contact-email" href="mailto:jassy.hong@gmail.com">jassy.hong@gmail.com</a>
-          </li>
-          <li id="contact-phone-item">
-            <span class="contact-label">Phone</span>
-            <a id="contact-phone" href="tel:+8617607144929">+86 17607144929</a>
-          </li>
-          <li>
-            <span class="contact-label">Location</span>
-            <span id="contact-location">Wuhan · Huazhong University of Science and Technology</span>
-          </li>
-        </ul>
-        <div class="contact-actions">
-          <a class="btn btn-primary is-disabled" id="link-cv" href="#" aria-disabled="true">Download CV (PDF)</a>
-          <a class="btn is-disabled" id="link-scholar" href="#" aria-disabled="true" target="_blank" rel="noopener noreferrer">Google Scholar</a>
-          <a class="btn is-disabled" id="link-researchgate" href="#" aria-disabled="true" target="_blank" rel="noopener noreferrer">ResearchGate</a>
-          <a class="btn is-disabled" id="link-orcid" href="#" aria-disabled="true" target="_blank" rel="noopener noreferrer">ORCID</a>
-          <a class="btn is-disabled" id="link-github" href="#" aria-disabled="true" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a class="btn is-disabled" id="link-x" href="#" aria-disabled="true" target="_blank" rel="noopener noreferrer">X</a>
+      <div class="section-head">
+        <h2 class="section-title" id="contact-title">CV &amp; Contact</h2>
+      </div>
+      <div class="section-body">
+        <div class="contact-card">
+          <ul class="contact-list">
+            <li>
+              <span class="contact-label">Email</span>
+              <a id="contact-email" href="mailto:jassy.hong@gmail.com">jassy.hong@gmail.com</a>
+            </li>
+            <li id="contact-phone-item">
+              <span class="contact-label">Phone</span>
+              <a id="contact-phone" href="tel:+8617607144929">+86 17607144929</a>
+            </li>
+            <li>
+              <span class="contact-label">Location</span>
+              <span id="contact-location">Wuhan · Huazhong University of Science and Technology</span>
+            </li>
+          </ul>
+          <div class="contact-actions">
+            <a class="btn btn-primary is-disabled" id="link-cv" href="#" aria-disabled="true">Download CV (PDF)</a>
+            <a class="btn is-disabled" id="link-scholar" href="#" aria-disabled="true" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+            <a class="btn is-disabled" id="link-researchgate" href="#" aria-disabled="true" target="_blank" rel="noopener noreferrer">ResearchGate</a>
+            <a class="btn is-disabled" id="link-orcid" href="#" aria-disabled="true" target="_blank" rel="noopener noreferrer">ORCID</a>
+            <a class="btn is-disabled" id="link-github" href="#" aria-disabled="true" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="btn is-disabled" id="link-x" href="#" aria-disabled="true" target="_blank" rel="noopener noreferrer">X</a>
+          </div>
         </div>
       </div>
     </section>
@@ -190,8 +188,8 @@
     <p id="footer-note"></p>
   </footer>
 
-  
-  <script src="js/content.js?v=20261126a"></script>
-  <script src="js/main.js?v=20261126a"></script>
+  <script src="js/content.js?v=20261201a"></script>
+  <script src="js/main.js?v=20261201a"></script>
+  <script src="js/reveal.js?v=20261201a"></script>
 </body>
 </html>
