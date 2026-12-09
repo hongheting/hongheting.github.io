@@ -467,6 +467,7 @@ window.SITE_CONTENT = {
     researchgate: "https://www.researchgate.net/profile/Heting-Hong-2",
     orcid: "https://orcid.org/0000-0002-7679-4033",
     github: "https://github.com/hongheting",
+    linkedin: "https://www.linkedin.com/in/%E9%B9%A4%E5%BA%AD-%E6%B4%AA-55838730a/",
     youtube: "https://www.youtube.com/@CleanSurfaceLab",
     x: "https://x.com/jassyhong1",
     cv: "assets/cv.pdf",

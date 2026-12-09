@@ -665,6 +665,7 @@
   const researchgate = el("link-researchgate");
   const orcid = el("link-orcid");
   const github = el("link-github");
+  const linkedin = el("link-linkedin");
   const x = el("link-x");
   const youtube = el("link-youtube");
   const cvBtn = el("link-cv");
@@ -672,6 +673,7 @@
   setHref(researchgate, contact.researchgate, true);
   setHref(orcid, contact.orcid, true);
   setHref(github, contact.github, true);
+  setHref(linkedin, contact.linkedin, true);
   setHref(x, contact.x, true);
   setHref(youtube, contact.youtube, true);
   setHref(cvBtn, contact.cv, true);
