@@ -74,40 +74,29 @@
         apply();
         return;
       }
-      // Collapse synchronously and compensate in the same frame.
-      // The old code compensated inside requestAnimationFrame: by then
-      // the browser's scroll anchoring had already (partially) adjusted
-      // scrollY for the removed height, so the measured delta was wrong
-      // (double compensation), and behavior:"instant" is not supported
-      // everywhere — where it falls back to the CSS scroll-behavior:
-      // smooth, the animated scrollBy fought the anchoring adjustment
-      // and the button ended up above the viewport.
+      // Collapse, then pin the button back to its pre-click viewport
+      // position. Single scrollBy compensation proved unreliable
+      // (scroll anchoring + smooth-scroll fallback + late layout from
+      // lazy images kept moving the page after correction), so use an
+      // absolute target and re-assert it over the next ~300ms.
       var prevTop = btn.getBoundingClientRect().top;
       var root = document.documentElement;
-      var prevAnchor = document.body ? document.body.style.overflowAnchor : "";
-      var prevBehavior = root.style.scrollBehavior;
-      // Suppress scroll anchoring so only our compensation moves scrollY.
       if (document.body) document.body.style.overflowAnchor = "none";
+      root.style.overflowAnchor = "none";
       expanded = false;
       apply();
-      // Force layout, then restore the button's viewport position.
-      var delta = btn.getBoundingClientRect().top - prevTop;
-      if (Math.abs(delta) > 1) {
+      function pin() {
+        var delta = btn.getBoundingClientRect().top - prevTop;
+        if (Math.abs(delta) <= 1) return;
+        var prevBehavior = root.style.scrollBehavior;
         root.style.scrollBehavior = "auto";
-        try {
-          window.scrollBy({ top: delta, behavior: "instant" });
-        } catch (e) {
-          window.scrollBy(0, delta);
-        }
+        window.scrollTo(0, window.scrollY + delta);
         root.style.scrollBehavior = prevBehavior;
       }
+      pin();
       btn.focus({ preventScroll: true });
-      // Re-enable anchoring after the next paint, once layout is stable.
-      requestAnimationFrame(function () {
-        requestAnimationFrame(function () {
-          if (document.body) document.body.style.overflowAnchor = prevAnchor;
-        });
-      });
+      requestAnimationFrame(pin);
+      [50, 150, 300].forEach(function (ms) { setTimeout(pin, ms); });
     });
     opts.mount.appendChild(btn);
     apply();
