@@ -1339,3 +1339,5 @@ section,
 
 .nowrap{white-space:nowrap}
 .btn-disabled{opacity:.55;cursor:not-allowed}
+html,body{overflow-anchor:none}
+.show-all-btn{scroll-margin-top:100px}
