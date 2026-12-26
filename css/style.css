@@ -1336,3 +1336,6 @@ section,
     scroll-margin-top: 7.5rem;
   }
 }
+
+.nowrap{white-space:nowrap}
+.btn-disabled{opacity:.55;cursor:not-allowed}
