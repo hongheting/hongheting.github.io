@@ -3,7 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Hong Heting — PhD student at the School of Environmental Science and Engineering, Huazhong University of Science and Technology. Research on biofouling and antifouling coatings." />
+  <meta name="description" content="Hong Heting — PhD student in Resources and Environment at the School of Environmental Science and Engineering, Huazhong University of Science and Technology. Research on biofouling and antifouling coatings in freshwater and marine environments." />
+  <meta name="author" content="Hong Heting" />
+  <meta name="theme-color" content="#faf8f4" />
+  <link rel="canonical" href="https://jassyhong.top/" />
+  <meta property="og:type" content="profile" />
+  <meta property="og:site_name" content="Hong Heting" />
+  <meta property="og:title" content="Hong Heting · Academic Homepage" />
+  <meta property="og:description" content="PhD student at Huazhong University of Science and Technology studying biofouling and antifouling coatings, including copper-bearing stainless steel, UV-C light and ultrasound." />
+  <meta property="og:url" content="https://jassyhong.top/" />
+  <meta property="og:image" content="https://jassyhong.top/assets/avatar.jpg" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Hong Heting · Academic Homepage" />
+  <meta name="twitter:description" content="Biofouling and antifouling coatings research at Huazhong University of Science and Technology." />
   <title>Hong Heting · Academic Homepage</title>
   <link rel="icon" href="favicon.ico?v=20261211a" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=20261211a" />
@@ -13,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=20261209a" />
+  <link rel="stylesheet" href="css/style.css?v=20261227a" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -25,15 +37,21 @@
         <ul class="nav-links">
           <li><a href="#about">About</a></li>
           <li><a href="#research">Research</a></li>
-          <li><a href="#projects">Projects</a></li>
           <li><a href="#publications">Publications</a></li>
-          <li><a href="#patents">Patents</a></li>
-          <li><a href="#conferences">Conferences</a></li>
-          <li><a href="#awards">Awards</a></li>
-          <li><a href="#credentials">Certificates</a></li>
-          <li><a href="#media">YouTube</a></li>
-          <li><a href="#cv-contact">CV &amp; Contact</a></li>
           <li><a href="tools.html">Research Tools</a></li>
+          <li><a href="#cv-contact">CV &amp; Contact</a></li>
+          <li class="nav-more">
+            <button type="button" class="nav-more-btn" id="nav-more-btn" aria-haspopup="true" aria-expanded="false" aria-controls="nav-more-menu">More <span aria-hidden="true">▾</span></button>
+            <ul class="nav-more-menu" id="nav-more-menu" hidden>
+              <li><a href="#projects">Projects</a></li>
+              <li><a href="#patents">Patents</a></li>
+              <li><a href="#conferences">Conferences &amp; Talks</a></li>
+              <li><a href="#education">Education</a></li>
+              <li><a href="#awards">Honors &amp; Awards</a></li>
+              <li><a href="#credentials">Certificates</a></li>
+              <li><a href="#media">Service &amp; Outreach</a></li>
+            </ul>
+          </li>
         </ul>
       </nav>
     </div>
@@ -45,11 +63,23 @@
       <div class="hero-text" id="about">
         <div class="tagline" id="tagline"></div>
         <h1 id="name-zh">Hong Heting</h1>
-        <p class="name-en" id="name-en">Hong Heting</p>
-        <p class="title" id="title-zh">PhD Student, School of Environmental Science and Engineering, Huazhong University of Science and Technology</p>
-        <p class="title-en" id="title-en"></p>
+        <p class="name-en" id="name-en"></p>
+        <p class="title" id="title-zh">PhD Student in Resources and Environment</p>
+        <p class="title-en" id="title-en">School of Environmental Science and Engineering, Huazhong University of Science and Technology · Wuhan, China</p>
         <p class="bio" id="bio-zh"></p>
         <p class="bio bio-en" id="bio-en"></p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#publications">View publications</a>
+          <a class="btn" href="tools.html">Research tools</a>
+          <a class="btn" id="hero-email" href="mailto:jassy.hong@gmail.com">Email</a>
+          <a class="btn" id="hero-scholar" href="#" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+          <a class="btn" id="hero-cv" href="assets/cv.pdf">CV (PDF)</a>
+        </div>
+        <div class="featured-research" id="featured-research" hidden>
+          <p class="featured-label">Featured research</p>
+          <p class="featured-text" id="featured-text"></p>
+          <p class="featured-link"><a id="featured-link" href="#" target="_blank" rel="noopener noreferrer"></a></p>
+        </div>
       </div>
       <div class="avatar-wrap">
         <img id="avatar" src="assets/avatar.jpg" alt="Hong Heting" width="240" height="300" />
@@ -82,6 +112,7 @@
         <h2 class="section-title" id="pub-title">Publications</h2>
       </div>
       <div class="section-body">
+        <p class="pub-legend"><span aria-hidden="true">†</span> Equal contribution <span class="legend-sep" aria-hidden="true">·</span> <span aria-hidden="true">*</span> Corresponding author</p>
         <ul class="pub-list" id="pub-list"></ul>
       </div>
     </section>
@@ -92,6 +123,7 @@
       </div>
       <div class="section-body">
         <ul class="pub-list" id="patent-list"></ul>
+        <div id="patent-more"></div>
       </div>
     </section>
 
@@ -100,7 +132,8 @@
         <h2 class="section-title" id="conf-title">Conferences &amp; Talks</h2>
       </div>
       <div class="section-body">
-        <div class="talk-list" id="talk-list"></div>
+        <div id="talk-list"></div>
+        <div id="talk-more"></div>
       </div>
     </section>
 
@@ -119,6 +152,7 @@
       </div>
       <div class="section-body">
         <ul class="award-list" id="award-list"></ul>
+        <div id="award-more"></div>
       </div>
     </section>
 
@@ -136,9 +170,10 @@
 
     <section id="media" aria-labelledby="media-title">
       <div class="section-head">
-        <h2 class="section-title" id="media-title">YouTube</h2>
+        <h2 class="section-title" id="media-title">Service &amp; Outreach</h2>
       </div>
       <div class="section-body">
+        <ul class="service-list" id="service-list"></ul>
         <div class="contact-card">
           <div class="media-flex">
             <img class="media-logo" src="assets/youtube-logo.png" alt="Clean Surface Institute channel logo" width="84" height="84" />
@@ -164,6 +199,8 @@
             <li>
               <span class="contact-label">Email</span>
               <a id="contact-email" href="mailto:jassy.hong@gmail.com">jassy.hong@gmail.com</a>
+              <span aria-hidden="true"> · </span>
+              <a id="contact-email-alt" href="mailto:jassyhong@163.com">jassyhong@163.com</a>
             </li>
             <li id="contact-phone-item">
               <span class="contact-label">Phone</span>
@@ -174,14 +211,24 @@
               <span id="contact-location">Wuhan · Huazhong University of Science and Technology</span>
             </li>
           </ul>
-          <div class="contact-actions">
-            <a class="btn btn-primary is-disabled" id="link-cv" href="#" aria-disabled="true">Download CV (PDF)</a>
-            <a class="btn is-disabled" id="link-scholar" href="#" aria-disabled="true" target="_blank" rel="noopener noreferrer">Google Scholar</a>
-            <a class="btn is-disabled" id="link-researchgate" href="#" aria-disabled="true" target="_blank" rel="noopener noreferrer">ResearchGate</a>
-            <a class="btn is-disabled" id="link-orcid" href="#" aria-disabled="true" target="_blank" rel="noopener noreferrer">ORCID</a>
-            <a class="btn is-disabled" id="link-github" href="#" aria-disabled="true" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a class="btn is-disabled" id="link-linkedin" href="#" aria-disabled="true" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a class="btn is-disabled" id="link-x" href="#" aria-disabled="true" target="_blank" rel="noopener noreferrer">X</a>
+          <div class="contact-groups">
+            <div class="contact-group">
+              <h3 class="contact-group-title">Academic profiles</h3>
+              <div class="contact-actions">
+                <a class="btn btn-primary is-disabled" id="link-cv" href="#" aria-disabled="true">CV (PDF)</a>
+                <a class="btn is-disabled" id="link-scholar" href="#" aria-disabled="true" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+                <a class="btn is-disabled" id="link-researchgate" href="#" aria-disabled="true" target="_blank" rel="noopener noreferrer">ResearchGate</a>
+                <a class="btn is-disabled" id="link-orcid" href="#" aria-disabled="true" target="_blank" rel="noopener noreferrer">ORCID</a>
+              </div>
+            </div>
+            <div class="contact-group">
+              <h3 class="contact-group-title">Social &amp; code</h3>
+              <div class="contact-actions">
+                <a class="btn is-disabled" id="link-github" href="#" aria-disabled="true" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a class="btn is-disabled" id="link-linkedin" href="#" aria-disabled="true" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a class="btn is-disabled" id="link-x" href="#" aria-disabled="true" target="_blank" rel="noopener noreferrer">X</a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -190,11 +237,13 @@
 
   <footer class="site-footer">
     <p>© <span id="footer-year"></span> <span id="footer-name">Hong Heting</span></p>
-    <p id="footer-note"></p>
+    <nav class="footer-tools" aria-label="Research tools">
+      <span class="footer-tools-label">Research tools</span>
+      <span id="footer-tools"></span>
+    </nav>
   </footer>
 
-  <script src="js/content.js?v=20261209a"></script>
-  <script src="js/main.js?v=20261209a"></script>
-  <script src="js/reveal.js?v=20261209a"></script>
+  <script src="js/content.js?v=20261227a"></script>
+  <script src="js/main.js?v=20261227a"></script>
 </body>
 </html>
