@@ -18,40 +18,56 @@ window.SITE_CONTENT = {
   // —— Basic information ——
   nameZh: "Hong Heting",
   nameEn: "",
-  titleZh: "PhD Student, School of Environmental Science and Engineering, Huazhong University of Science and Technology",
-  titleEn: "",
+  titleZh: "PhD Student in Resources and Environment",
+  titleEn: "School of Environmental Science and Engineering, Huazhong University of Science and Technology · Wuhan, China",
   avatar: "assets/avatar.jpg",
   bioZh:
-    "I am Hong Heting, a PhD student in Resources and Environment at the School of Environmental Science and Engineering, Huazhong University of Science and Technology (HUST), Wuhan, China. My research focuses on biofouling and antifouling technologies: fouling control across multiple aquatic environments, and functional coatings combined with physical approaches such as UV-C and ultrasound. I also serve as a Young Committee Member of the Commission on Ecosystem Management (CEM), International Union for Conservation of Nature (IUCN). Outside the lab, I serve as a campus ambassador for Deep Principle (Mira), for the Bohr AI4S Campus Ambassador Program, and for AsterFire Go (Sidereus AI, Ambassador No. 010), and as an ArmorIQ Ambassador.",
+    "I study how organisms attach to underwater surfaces in freshwater and marine environments. I develop and test antifouling coatings, including copper-bearing stainless steel, and investigate how UV-C light and ultrasound can complement these materials.",
   bioEn: "",
   tagline: "Biofouling · Antifouling Coatings · Multi-Aquatic Applications",
+
+  // —— Featured research (same record as the npj Materials Degradation paper below) ——
+  featuredResearch: {
+    pubId: "pub-npj-2025",
+    text: "On day 7 of a dynamic laboratory test, biofouling coverage on our 304L-10Cu coating was 82.1% lower than on the 304L control coating.",
+    linkLabel: "npj Materials Degradation · 2025 · Read the paper",
+    url: "https://www.nature.com/articles/s41529-025-00699-z",
+  },
+
+  // —— Service & outreach roles ——
+  serviceOutreach: [
+    "Young Committee Member, Commission on Ecosystem Management (CEM), International Union for Conservation of Nature (IUCN)",
+    "Campus Ambassador, Deep Principle (Mira)",
+    "Campus Ambassador, Bohr AI4S Campus Ambassador Program",
+    "Campus Ambassador No. 010, AsterFire Go (Sidereus AI)",
+    "ArmorIQ Ambassador",
+  ],
 
   // —— Research interests ——
   researchInterests: [
     {
-      titleZh: "Biofouling & Antifouling",
+      titleZh: "Biofouling & Antifouling in Marine and Freshwater Environments",
       titleEn: "",
-      descZh: "Studying how microbial and macro-organism fouling forms in marine and freshwater environments, how to identify it, and material-level strategies to prevent and control it.",
-    },
-    {
-      titleZh: "Multi-Aquatic Biofouling Control",
-      titleEn: "",
-      descZh: "Comparing fouling behaviour across seawater, freshwater and other aquatic conditions, and developing control strategies and material evaluation methods that balance generality with scenario-specific differences.",
+      descZh: "Studying how microbial and macro-organism fouling forms in marine and freshwater environments, how to identify it, and comparing fouling behaviour and material-level control strategies across seawater, freshwater and other aquatic conditions.",
+      link: { href: "#pub-biofouling-2024", label: "Related paper: Biofouling (2024)" },
     },
     {
       titleZh: "CA@MSiO₂ Gradient Coatings",
       titleEn: "",
       descZh: "Design and fabrication of gradient-structured functional coatings, evaluation of their antifouling performance, and the relationship between coating structure and antifouling effect.",
+      link: { href: UVC_ULTRASOUND_URL, label: "Related tool: UV-C & Ultrasound Workbench" },
     },
     {
       titleZh: "UV-C & Ultrasound Synergy",
       titleEn: "",
       descZh: "Combining physical methods such as UV-C and ultrasound with functional coatings to study synergistic antifouling effects and their engineering feasibility.",
+      link: { href: UVC_ULTRASOUND_URL, label: "Related tool: UV-C & Ultrasound Workbench" },
     },
     {
       titleZh: "Additive Manufacturing",
       titleEn: "",
       descZh: "Preparing functional coatings by laser additive manufacturing for antifouling and surface protection, focusing on how the forming route affects coating antifouling performance.",
+      link: { href: "#pub-npj-2025", label: "Related paper: npj Materials Degradation (2025)" },
     },
   ],
 
@@ -93,15 +109,18 @@ window.SITE_CONTENT = {
   // Compiled from the author's CV (2026-11-03); DOIs not given in the CV are not guessed.
   publications: [
     {
+      id: "pub-npj-2025",
       year: "2025",
       title: "Catalytic Cu-ion regulation in laser-directed energy deposited stainless steel coatings for sustainable surface biofouling mitigation",
       authors: "Hong, H., Chen, L., Zhou, Z., Yang, C., Yang, Y., Zha, L., et al.",
+      marks: { "Hong, H.": "equal", "Chen, L.": "equal" },
       venue: "npj Materials Degradation, 9(1), 152",
       doi: "10.1038/s41529-025-00699-z",
       pdf: "",
       link: "https://doi.org/10.1038/s41529-025-00699-z",
     },
     {
+      id: "pub-rsma-2025",
       year: "2025",
       title: "The Robotic Revolution in Biofouling Management: Disruption, Adaptation, and the Future of Antifouling Industries",
       authors: "Hong, H., Luo, C., & Hong, G.",
@@ -111,15 +130,18 @@ window.SITE_CONTENT = {
       link: "https://doi.org/10.1016/j.rsma.2025.104328",
     },
     {
+      id: "pub-jmrt-2024",
       year: "2024",
       title: "Research of Cu-bearing stainless steel with inhibition function of biofouling formation in freshwater environment",
       authors: "Heting Hong, Jinlong Zhao, Yange Yang, Xuezhi Zhang, Chunguang Yang, Ke Yang, Aijuan Deng",
+      marks: { "Heting Hong": "equal", "Jinlong Zhao": "equal" },
       venue: "Journal of Materials Research and Technology, 28, 2943–2954",
       doi: "10.1016/j.jmrt.2023.12.165",
       pdf: "",
       link: "https://doi.org/10.1016/j.jmrt.2023.12.165",
     },
     {
+      id: "pub-espr-2024",
       year: "2024",
       title: "Combatting cyanobacteria: unraveling the potency of 316L-Cu stainless steel in inhibiting Microcystis aeruginosa growth",
       authors: "Hong, H., Zhang, X., Zhao, J., Yang, Y., Yang, C., Yang, K., et al.",
@@ -129,6 +151,7 @@ window.SITE_CONTENT = {
       link: "https://doi.org/10.1007/s11356-023-31249-2",
     },
     {
+      id: "pub-biofouling-2024",
       year: "2024",
       title: "How to identify biofouling species in marine and freshwater",
       authors: "Hong, H., Deng, A., Tang, Y., & Liu, Z.",
@@ -138,6 +161,7 @@ window.SITE_CONTENT = {
       link: "https://doi.org/10.1080/08927014.2024.2324008",
     },
     {
+      id: "pub-jem-2024",
       year: "2024",
       title: "A review of experimental assessment processes of material resistance to marine and freshwater biofouling",
       authors: "Hong, H., Lv, J., Deng, A., Tang, Y., & Liu, Z.",
@@ -147,24 +171,29 @@ window.SITE_CONTENT = {
       link: "https://doi.org/10.1016/j.jenvman.2024.120766",
     },
     {
+      id: "pub-proceedings-2024",
       year: "2024",
       title: "Can biomimetic superhydrophobic surfaces resist underwater biofouling?",
       authors: "Deng, A., Liu, Z., Tang, Y., & Hong, H.",
-      venue: "IOCB 2024 Proceedings, 21",
+      marks: { "Hong, H.": "corresponding" },
+      venue: "Proceedings, 107(1), 21 · IOCB 2024 · Conference abstract",
       doi: "10.3390/proceedings2024107021",
       pdf: "",
       link: "https://doi.org/10.3390/proceedings2024107021",
     },
     {
+      id: "pub-coatings-2023",
       year: "2023",
       title: "Progress in marine antifouling coatings: Current status and prospects",
-      authors: "Li, L., Hong, H., Cao, J., & Yang, Y. (co-first author)",
+      authors: "Li, L., Hong, H., Cao, J., & Yang, Y.",
+      marks: { "Li, L.": "equal", "Hong, H.": "equal" },
       venue: "Coatings, 13(11), 1893",
       doi: "10.3390/coatings13111893",
       pdf: "",
       link: "https://doi.org/10.3390/coatings13111893",
     },
     {
+      id: "pub-nems-2021",
       year: "2021",
       title: "Application and prospect of MEMS technology to geophysics",
       authors: "Hong, H., Ni, L., & Sun, H.",
@@ -212,16 +241,16 @@ window.SITE_CONTENT = {
       type: "Oral presentation",
       titleZh: "Research on the Antifouling Performance and Mechanism of Copper-bearing Stainless Steel in Freshwater",
       titleEn: "",
-      summary:
-        "Compared freshwater algal attachment on 316L and 316L-Cu stainless steel surfaces, and elucidated the antifouling mechanism by which copper ions inhibit algal photosynthesis, weaken polysaccharide adhesion and suppress dense biofilm formation.",
+      summary: "Presenting our work on copper-bearing stainless steel at ICC 2024 in Xi’an.",
       date: "October 22–26, 2024",
       location: "Xi'an, China",
       photo: "assets/conferences/icc22-01.jpg",
-      photoCaption: "Oral presentation; the lectern carries the 22nd International Corrosion Congress branding",
+      photoAlt: "Presenting at ICC 2024 in Xi’an",
       photos: [
-        { src: "assets/conferences/icc22-01.jpg", caption: "Oral presentation; the lectern carries the 22nd International Corrosion Congress branding" },
+        { src: "assets/conferences/icc22-01.jpg", alt: "Presenting at ICC 2024 in Xi’an" },
       ],
       relatedPaper: {
+        anchor: "#pub-jmrt-2024",
         authors: "Heting Hong, Jinlong Zhao, Yange Yang, Xuezhi Zhang, Chunguang Yang, Ke Yang, Aijuan Deng",
         title: "Research of Cu-bearing stainless steel with inhibition function of biofouling formation in freshwater environment",
         venue: "Journal of Materials Research and Technology",
@@ -239,24 +268,24 @@ window.SITE_CONTENT = {
       date: "2024",
       location: "Guangzhou, China",
       photo: "assets/conferences/icmcf20-01.jpg",
-      photoCaption: "Oral presentation; lectern and slides marked ICMCF 2024 Guangzhou",
+      photoAlt: "Presenting at ICMCF 2024 in Guangzhou",
       photos: [
-        { src: "assets/conferences/icmcf20-01.jpg", caption: "Oral presentation; lectern and slides marked ICMCF 2024 Guangzhou" },
+        { src: "assets/conferences/icmcf20-01.jpg", alt: "Presenting at ICMCF 2024 in Guangzhou" },
       ],
     },
     {
       id: "ifmcf9",
       nameZh: "2024 The 9th International Forum on Marine Corrosion and Fouling (IFMCF)",
       nameEn: "",
-      type: "Oral presentation",
+      type: "",
       titleZh: "",
       titleEn: "",
       date: "April 17–19, 2024",
       location: "Ningbo, Zhejiang, China",
       photo: "assets/conferences/ifmcf9-01.jpg",
-      photoCaption: "Group photo on the main stage; the backdrop shows the forum name, dates and venue",
+      photoAlt: "Group photo at IFMCF 2024",
       photos: [
-        { src: "assets/conferences/ifmcf9-01.jpg", caption: "Group photo on the main stage; the backdrop shows the forum name, dates and venue" },
+        { src: "assets/conferences/ifmcf9-01.jpg", alt: "Group photo at IFMCF 2024" },
       ],
     },
     {
@@ -269,101 +298,101 @@ window.SITE_CONTENT = {
       date: "",
       location: "",
       photo: "assets/conferences/marine-fouling-6-01.jpg",
-      photoCaption: "Oral presentation: effects of copper-bearing stainless steel on freshwater biofouling and its antifouling mechanism",
+      photoAlt: "Presenting on copper-bearing stainless steel and freshwater biofouling",
       photos: [
-        { src: "assets/conferences/marine-fouling-6-01.jpg", caption: "Oral presentation: effects of copper-bearing stainless steel on freshwater biofouling and its antifouling mechanism" },
+        { src: "assets/conferences/marine-fouling-6-01.jpg", alt: "Presenting on copper-bearing stainless steel and freshwater biofouling" },
       ],
     },
     {
       id: "cmc2022-2023",
       nameZh: "Chinese Materials Conference 2022-2023 (CMC 2022-2023)",
       nameEn: "",
-      type: "Oral presentation",
+      type: "",
       titleZh: "",
       titleEn: "",
       date: "2022–2023",
       location: "",
       photo: "assets/conferences/cmc2022-2023-01.jpg",
-      photoCaption: "Receiving a certificate by the lectern marked CMC 2022-2023 / Chinese Materials Conference",
+      photoAlt: "Receiving a certificate at CMC 2022–2023",
       photos: [
-        { src: "assets/conferences/cmc2022-2023-01.jpg", caption: "Receiving a certificate by the lectern marked CMC 2022-2023 / Chinese Materials Conference" },
-        { src: "assets/conferences/cmc2022-2023-02.jpg", caption: "Exhibition backdrop with CMC / Chinese Materials Conference branding" },
+        { src: "assets/conferences/cmc2022-2023-01.jpg", alt: "Receiving a certificate at CMC 2022–2023" },
+        { src: "assets/conferences/cmc2022-2023-02.jpg", alt: "Chinese Materials Conference 2022–2023 exhibition" },
       ],
     },
     {
       id: "icbe-iycbse2023",
       nameZh: "The 7th International Conference of Bionic Engineering & The International Youth Conference of Bionic Science and Engineering 2023 (ICBE & IYCBSE 2023)",
       nameEn: "",
-      type: "Oral presentation",
+      type: "",
       titleZh: "",
       titleEn: "",
       date: "October 12–15, 2023",
       location: "Wuhan, China",
       photo: "assets/conferences/icbe-iycbse2023-01.jpg",
-      photoCaption: "Group photo at the main backdrop showing the conference name, organisers, dates and venue",
+      photoAlt: "Group photo at ICBE & IYCBSE 2023",
       photos: [
-        { src: "assets/conferences/icbe-iycbse2023-01.jpg", caption: "Group photo at the main backdrop showing the conference name, organisers, dates and venue" },
-        { src: "assets/conferences/icbe-iycbse2023-02.jpg", caption: "Attending a parallel session; ICBE & IYCBSE 2023 branding in the background" },
+        { src: "assets/conferences/icbe-iycbse2023-01.jpg", alt: "Group photo at ICBE & IYCBSE 2023" },
+        { src: "assets/conferences/icbe-iycbse2023-02.jpg", alt: "Attending a session at ICBE & IYCBSE 2023" },
       ],
     },
     {
       id: "polymer2023",
       nameZh: "2023 National Polymer Academic Paper Report Conference",
       nameEn: "",
-      type: "Oral presentation",
+      type: "",
       titleZh: "",
       titleEn: "",
       date: "October 13–17, 2023",
       location: "Wuhan, Hubei, China",
       photo: "assets/conferences/polymer2023-01.jpg",
-      photoCaption: "Group photo at the outdoor main backdrop",
+      photoAlt: "Group photo at the 2023 National Polymer Academic Paper Report Conference",
       photos: [
-        { src: "assets/conferences/polymer2023-01.jpg", caption: "Group photo at the outdoor main backdrop" },
+        { src: "assets/conferences/polymer2023-01.jpg", alt: "Group photo at the 2023 National Polymer Academic Paper Report Conference" },
       ],
     },
     {
       id: "icpi2023",
       nameZh: "2023 International Conference on Photochemistry and Industry (ICPI 2023)",
       nameEn: "",
-      type: "Oral presentation",
+      type: "",
       titleZh: "",
       titleEn: "",
       date: "October 10–13, 2023",
       location: "Wuhan, China",
       photo: "assets/conferences/icpi2023-01.jpg",
-      photoCaption: "Group photo at the backdrop of the technology-transfer summit forum",
+      photoAlt: "Group photo at ICPI 2023",
       photos: [
-        { src: "assets/conferences/icpi2023-01.jpg", caption: "Group photo at the backdrop of the technology-transfer summit forum" },
+        { src: "assets/conferences/icpi2023-01.jpg", alt: "Group photo at ICPI 2023" },
       ],
     },
     {
       id: "astf5",
       nameZh: "ASTF 2023 (5th) Antimicrobial Science and Technology Forum",
       nameEn: "",
-      type: "Oral presentation",
+      type: "",
       titleZh: "",
       titleEn: "",
       date: "2023",
       location: "",
       photo: "assets/conferences/astf5-01.jpg",
-      photoCaption: "Speaking during a session exchange; ASTF 2023 (5th) logo visible in the corner",
+      photoAlt: "At ASTF 2023",
       photos: [
-        { src: "assets/conferences/astf5-01.jpg", caption: "Speaking during a session exchange; ASTF 2023 (5th) logo visible in the corner" },
+        { src: "assets/conferences/astf5-01.jpg", alt: "At ASTF 2023" },
       ],
     },
     {
       id: "ieee-nems2021",
       nameZh: "The 16th IEEE International Conference on Nano/Micro Engineered and Molecular Systems (IEEE-NEMS 2021)",
       nameEn: "",
-      type: "Oral presentation",
+      type: "",
       titleZh: "",
       titleEn: "",
       date: "April 25–29, 2021",
       location: "",
       photo: "assets/conferences/ieee-nems2021-01.jpg",
-      photoCaption: "Group photo on stage; the main screen shows IEEE-NEMS 2021",
+      photoAlt: "Group photo at IEEE-NEMS 2021",
       photos: [
-        { src: "assets/conferences/ieee-nems2021-01.jpg", caption: "Group photo on stage; the main screen shows IEEE-NEMS 2021" },
+        { src: "assets/conferences/ieee-nems2021-01.jpg", alt: "Group photo at IEEE-NEMS 2021" },
       ],
     },
     {
@@ -371,29 +400,31 @@ window.SITE_CONTENT = {
       nameZh: "Baidu Agent Summit / Super Agent Summit",
       nameEn: "",
       type: "Tech event",
-      titleZh: "Antifouling Technology Promotional Poster Design (demo task title shown on screen)",
+      category: "tech",
+      titleZh: "",
       titleEn: "",
-      date: "October 29, 2026",
+      date: "",
       location: "",
       photo: "assets/conferences/baidu-agent-summit-01.jpg",
-      photoCaption: "Stage landmark and screen showing the Super Agent Summit; taskbar date 2026/10/29",
+      photoAlt: "At the Baidu Agent Summit",
       photos: [
-        { src: "assets/conferences/baidu-agent-summit-01.jpg", caption: "Stage landmark and screen showing the Super Agent Summit; taskbar date 2026/10/29" },
+        { src: "assets/conferences/baidu-agent-summit-01.jpg", alt: "At the Baidu Agent Summit" },
       ],
     },
     {
       id: "grok-bot-meetup",
-      nameZh: "Grok Bot Meetup (banner: Presented by SpaceX)",
+      nameZh: "Grok Bot Meetup",
       nameEn: "",
       type: "Tech event",
-      titleZh: "Antifouling Industry Weekly Brief (demo content)",
+      category: "tech",
+      titleZh: "",
       titleEn: "",
-      date: "c. October 2026 (weekly brief on screen covers September 28 – October 12, 2026)",
+      date: "",
       location: "",
       photo: "assets/conferences/grok-bot-meetup-01.jpg",
-      photoCaption: "Speaking at the lectern; Welcome / Grok Bot Meetup banner on the left, antifouling industry weekly brief on screen",
+      photoAlt: "Speaking at the Grok Bot Meetup",
       photos: [
-        { src: "assets/conferences/grok-bot-meetup-01.jpg", caption: "Speaking at the lectern; Welcome / Grok Bot Meetup banner on the left, antifouling industry weekly brief on screen" },
+        { src: "assets/conferences/grok-bot-meetup-01.jpg", alt: "Speaking at the Grok Bot Meetup" },
       ],
     },
   ],
@@ -462,6 +493,7 @@ window.SITE_CONTENT = {
   // —— Contact & CV ——
   contact: {
     email: "jassy.hong@gmail.com",
+    emailAlt: "jassyhong@163.com",
     phone: "+86 17607144929",
     scholar: "https://scholar.google.com/citations?user=LtcmU_gAAAAJ&hl=en",
     researchgate: "https://www.researchgate.net/profile/Heting-Hong-2",
@@ -477,52 +509,68 @@ window.SITE_CONTENT = {
   // —— Research tools ——
   // To add a tool later, append one entry to the tools array.
   // Fields: name, description, button, url; optional status shows as a badge.
-  toolsNote: "More tools coming soon",
+  toolsNote: "",
   tools: [
     {
-      name: "Reference Checker",
+      name: "MarineCoatSim",
       description:
-        "Checks references one by one: whether the DOI actually matches, whether authors, title and year are correct, whether the paper has been retracted, and whether a preprint already has a published version — with a 'manuscript → corrected' comparison and evidence links. Supports Word/PDF/text; free trial of 50 entries.",
-      button: "Start checking",
-      url: REF_CHECKER_URL,
-    },
-    {
-      name: "Research Tools — One-click Electrochemistry / SEM Figures",
-      description:
-        "Turns electrochemistry (EIS, OCP, etc.) and SEM data into publication-ready figures in one click, with PNG/PDF export and fitting parameters.",
-      button: "Generate figures",
-      url: TOOLS_PLOTTER_URL,
-    },
-    {
-      name: "Journal Advisor",
-      description:
-        "An evidence-driven shortlist of candidate journals: topic matching, DOI/ISSN verification and submission-guideline clues. Beta (internal testing); the match score is not an acceptance probability.",
-      button: "Find journals",
-      url: JOURNAL_ADVISOR_URL,
-    },
-    {
-      name: "ProtocolAudit",
-      description:
-        "Upload a research protocol (Word/PDF/Markdown) for a review of hypotheses, grouping, controls, endpoints, statistics and common design pitfalls, with actionable suggestions. Beta; access code required.",
-      button: "Start review",
-      url: PROTOCOL_AUDIT_URL,
-    },
-    {
-      name: "Antifouling Coating Simulator",
-      description:
-        "A local-first evidence dashboard for antifouling coatings: a laboratory proxy table (Track A), route-based relative fouling pressure (Track B) and an evidence shortlist (Track C), plus published literature bounds, commercial catalogues and industry news. Simulation ≠ measurement — every value carries an honesty label (measured / manufacturer-stated / literature bound / model estimate), and estimates are never presented as measurements.",
+        "Compare antifouling coatings using laboratory data, route conditions and published evidence. Available in English and Chinese. Simulation \u2260 measurement \u2014 every value carries an honesty label (measured / manufacturer-stated / literature bound / model estimate), and estimates are never presented as measurements.",
+      details:
+        "A local-first evidence dashboard for antifouling coatings: a laboratory proxy table (Track A), route-based relative fouling pressure (Track B) and an evidence shortlist (Track C), plus published literature bounds, commercial catalogues and industry news.",
       button: "Open simulator",
       url: COATING_SIMULATOR_URL,
     },
     {
-      name: "UV-C / Ultrasound Simulation Workbench",
+      name: "UV-C & Ultrasound Workbench",
       description:
-        "An interactive physics workbench for coupled UV-C + ultrasound antifouling on a bowl geometry: four-zone direct-dose analysis, COMSOL-validated 28/40 kHz acoustic fields, LED drive-current power curves, calibration-point fitting, and a Bliss factorial view for CA@MSiO₂ × light/sound combinations. Screening indicators are labelled as such — backscatter dose and synergy claims stay explicitly pending experimental validation.",
+        "Explore how UV-C dose and ultrasound vary across a model surface. Opens in Chinese. Screening indicators are labelled as such \u2014 backscatter dose and synergy claims stay explicitly pending experimental validation.",
+      details:
+        "An interactive physics workbench for coupled UV-C + ultrasound antifouling on a bowl geometry: four-zone direct-dose analysis, COMSOL-validated 28/40 kHz acoustic fields, LED drive-current power curves, calibration-point fitting, and a Bliss factorial view for CA@MSiO\u2082 \u00d7 light/sound combinations.",
       button: "Open workbench",
       url: UVC_ULTRASOUND_URL,
+    },
+    {
+      name: "Reference Checker",
+      description:
+        "Check whether each DOI matches the cited title, authors and year. Supports Word/PDF/text; free trial of 50 entries.",
+      details:
+        "Checks references one by one: whether the DOI actually matches, whether authors, title and year are correct, whether the paper has been retracted, and whether a preprint already has a published version \u2014 with a \u2018manuscript \u2192 corrected\u2019 comparison and evidence links.",
+      button: "Start checking",
+      url: REF_CHECKER_URL,
+      status: "Temporarily unavailable",
+    },
+    {
+      name: "Figure Plotter",
+      description: "Create figures from electrochemical data and SEM images.",
+      details:
+        "Turns electrochemistry (EIS, OCP, etc.) and SEM data into publication-ready figures in one click, with PNG/PDF export and fitting parameters.",
+      button: "Generate figures",
+      url: TOOLS_PLOTTER_URL,
+      status: "Temporarily unavailable",
+    },
+    {
+      name: "Journal Advisor",
+      description:
+        "Find journals that match your research topic and check their submission requirements. Beta (internal testing); the match score is not an acceptance probability.",
+      details:
+        "An evidence-driven shortlist of candidate journals with topic matching, DOI/ISSN verification and submission-guideline clues.",
+      button: "Find journals",
+      url: JOURNAL_ADVISOR_URL,
+      status: "Temporarily unavailable",
+    },
+    {
+      name: "ProtocolAudit",
+      description:
+        "Review a study design for gaps in controls, endpoints and statistical planning. Beta.",
+      details:
+        "Upload a research protocol (Word/PDF/Markdown) for a review of hypotheses, grouping, controls, endpoints, statistics and common design pitfalls, with actionable suggestions.",
+      button: "Start review",
+      url: PROTOCOL_AUDIT_URL,
+      status: "Temporarily unavailable",
+      accessNote: "Access code required",
     },
   ],
 
   // —— Footer ——
-  footerNote: "Research tools · Journal Advisor / ProtocolAudit / Antifouling Coating Simulator / UV-C–Ultrasound Workbench / Reference Checker / Figure Plotter",
+  footerNote: "", // footer tool links are generated from the tools array above
 };
