@@ -3,7 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Research tools by Hong Heting: reference checking, journal selection, protocol review, coating simulation and figure plotting." />
+  <meta name="description" content="Research tools by Hong Heting: MarineCoatSim antifouling coating comparison, a UV-C and ultrasound workbench, reference checking, figure plotting, journal selection and protocol review." />
+  <meta name="author" content="Hong Heting" />
+  <meta name="theme-color" content="#faf8f4" />
+  <link rel="canonical" href="https://jassyhong.top/tools.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Hong Heting" />
+  <meta property="og:title" content="Research Tools · Hong Heting" />
+  <meta property="og:description" content="Compare antifouling coatings, explore UV-C and ultrasound, check references, plot figures, find journals and review study protocols." />
+  <meta property="og:url" content="https://jassyhong.top/tools.html" />
+  <meta property="og:image" content="https://jassyhong.top/assets/avatar.jpg" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Research Tools · Hong Heting" />
+  <meta name="twitter:description" content="Research tools for antifouling coatings, UV-C and ultrasound, references, figures, journals and protocols." />
   <title>Research Tools · Hong Heting</title>
   <link rel="icon" href="favicon.ico?v=20261211a" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=20261211a" />
@@ -13,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=20261209a" />
+  <link rel="stylesheet" href="css/style.css?v=20261227a" />
 </head>
 <body data-page="tools">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -25,14 +37,21 @@
         <ul class="nav-links">
           <li><a href="index.html#about">About</a></li>
           <li><a href="index.html#research">Research</a></li>
-          <li><a href="index.html#projects">Projects</a></li>
           <li><a href="index.html#publications">Publications</a></li>
-          <li><a href="index.html#patents">Patents</a></li>
-          <li><a href="index.html#conferences">Conferences</a></li>
-          <li><a href="index.html#awards">Awards</a></li>
-          <li><a href="index.html#credentials">Certificates</a></li>
-          <li><a href="index.html#cv-contact">CV & Contact</a></li>
           <li><a href="tools.html" aria-current="page">Research Tools</a></li>
+          <li><a href="index.html#cv-contact">CV &amp; Contact</a></li>
+          <li class="nav-more">
+            <button type="button" class="nav-more-btn" id="nav-more-btn" aria-haspopup="true" aria-expanded="false" aria-controls="nav-more-menu">More <span aria-hidden="true">▾</span></button>
+            <ul class="nav-more-menu" id="nav-more-menu" hidden>
+              <li><a href="index.html#projects">Projects</a></li>
+              <li><a href="index.html#patents">Patents</a></li>
+              <li><a href="index.html#conferences">Conferences &amp; Talks</a></li>
+              <li><a href="index.html#education">Education</a></li>
+              <li><a href="index.html#awards">Honors &amp; Awards</a></li>
+              <li><a href="index.html#credentials">Certificates</a></li>
+              <li><a href="index.html#media">Service &amp; Outreach</a></li>
+            </ul>
+          </li>
         </ul>
       </nav>
     </div>
@@ -40,23 +59,21 @@
 
   <main id="main">
     <section id="tools" aria-labelledby="tools-title">
-      <h2 class="section-title" id="tools-title">
-        Research Tools
-      </h2>
-      <div class="tool-grid" id="tool-list">
-        
-      </div>
+      <h1 class="section-title" id="tools-title">Research Tools</h1>
+      <div class="tool-grid" id="tool-list"></div>
       <p class="tools-note" id="tools-note" hidden></p>
     </section>
   </main>
 
   <footer class="site-footer">
     <p>© <span id="footer-year"></span> <span id="footer-name">Hong Heting</span></p>
-    <p id="footer-note"></p>
+    <nav class="footer-tools" aria-label="Research tools">
+      <span class="footer-tools-label">Research tools</span>
+      <span id="footer-tools"></span>
+    </nav>
   </footer>
 
-  <script src="js/content.js?v=20261209a"></script>
-  <script src="js/main.js?v=20261209a"></script>
-  <script src="js/reveal.js?v=20261209a"></script>
+  <script src="js/content.js?v=20261227a"></script>
+  <script src="js/main.js?v=20261227a"></script>
 </body>
 </html>

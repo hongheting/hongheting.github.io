@@ -44,6 +44,118 @@
     return !v || v === "待补充" || v === "TBD";
   }
 
+  // Expandable lists (patents / talks / awards): hidden items stay in the DOM
+  // so deep links keep working; a hash targeting a hidden item expands it.
+  const expanders = [];
+  function setupShowAll(opts) {
+    // opts: items (elements), visible (count), totalLabel, mount (element), extra (elements toggled with the rest)
+    const items = opts.items || [];
+    const extra = opts.extra || [];
+    if (!opts.mount || items.length <= opts.visible) return null;
+    let expanded = false;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn show-all-btn";
+    btn.setAttribute("aria-expanded", "false");
+    function apply() {
+      items.forEach(function (item, i) {
+        item.hidden = !expanded && i >= opts.visible;
+      });
+      extra.forEach(function (node) {
+        node.hidden = !expanded;
+      });
+      btn.setAttribute("aria-expanded", expanded ? "true" : "false");
+      btn.textContent = expanded ? "Show fewer" : opts.totalLabel;
+    }
+    btn.addEventListener("click", function () {
+      expanded = !expanded;
+      apply();
+    });
+    opts.mount.appendChild(btn);
+    apply();
+    const api = {
+      expand: function () {
+        if (!expanded) {
+          expanded = true;
+          apply();
+        }
+      },
+      contains: function (node) {
+        return items.some(function (item) {
+          return item === node || item.contains(node);
+        }) || extra.some(function (n) {
+          return n === node || n.contains(node);
+        });
+      },
+    };
+    expanders.push(api);
+    return api;
+  }
+
+  function revealHashTarget(instant) {
+    if (!location.hash || location.hash.length < 2) return;
+    let target = null;
+    try {
+      target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    } catch (e) {
+      target = null;
+    }
+    if (!target) return;
+    expanders.forEach(function (api) {
+      if (api.contains(target)) api.expand();
+    });
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    target.scrollIntoView({ behavior: reduce || instant ? "auto" : "smooth", block: "start" });
+  }
+
+  // Render an author string, bolding Hong Heting / Hong, H. and appending
+  // equal-contribution (†) / corresponding-author (*) marks with aria text.
+  function renderAuthors(node, authors, marks) {
+    const text = authors || "";
+    const tokens = [];
+    const patterns = ["Heting Hong", "Hong, H."];
+    Object.keys(marks || {}).forEach(function (name) {
+      if (patterns.indexOf(name) === -1) patterns.push(name);
+    });
+    patterns.sort(function (a, b) { return b.length - a.length; });
+    let rest = text;
+    while (rest) {
+      let best = null;
+      patterns.forEach(function (name) {
+        const idx = rest.indexOf(name);
+        if (idx !== -1 && (!best || idx < best.idx)) best = { name: name, idx: idx };
+      });
+      if (!best) {
+        tokens.push({ text: rest });
+        break;
+      }
+      if (best.idx > 0) tokens.push({ text: rest.slice(0, best.idx) });
+      tokens.push({ text: best.name, name: best.name });
+      rest = rest.slice(best.idx + best.name.length);
+    }
+    tokens.forEach(function (tok) {
+      if (!tok.name) {
+        node.appendChild(document.createTextNode(tok.text));
+        return;
+      }
+      const isSelf = tok.name === "Heting Hong" || tok.name === "Hong, H.";
+      const nameNode = isSelf ? document.createElement("strong") : document.createElement("span");
+      nameNode.textContent = tok.text;
+      node.appendChild(nameNode);
+      const mark = marks && marks[tok.name];
+      if (mark) {
+        const sup = document.createElement("sup");
+        sup.setAttribute("aria-hidden", "true");
+        sup.textContent = mark === "equal" ? "†" : "*";
+        node.appendChild(sup);
+        const sr = document.createElement("span");
+        sr.className = "sr-only";
+        sr.textContent = mark === "equal" ? " (equal contribution)" : " (corresponding author)";
+        node.appendChild(sr);
+      }
+    });
+  }
+
   function normalizeTalkPhotos(item) {
     const list = [];
     function add(src, caption) {
@@ -51,16 +163,16 @@
       if (!path) return;
       for (let i = 0; i < list.length; i++) {
         if (list[i].src === path) {
-          if (!list[i].caption && caption) list[i].caption = caption;
+          if (!list[i].alt && caption) list[i].alt = caption;
           return;
         }
       }
-      list.push({ src: path, caption: caption || "" });
+      list.push({ src: path, alt: caption || "" });
     }
     if (Array.isArray(item.photos)) {
       item.photos.forEach(function (photo) {
         if (typeof photo === "string") add(photo, "");
-        else if (photo && typeof photo === "object") add(photo.src, photo.caption || "");
+        else if (photo && typeof photo === "object") add(photo.src, photo.alt || photo.caption || "");
       });
     }
     if (item.photo) {
@@ -71,12 +183,12 @@
           break;
         }
       }
-      const coverCaption = item.photoCaption || "";
+      const coverCaption = item.photoAlt || item.photoCaption || "";
       if (idx === -1) {
-        list.unshift({ src: item.photo, caption: coverCaption });
+        list.unshift({ src: item.photo, alt: coverCaption });
       } else {
         const cover = list.splice(idx, 1)[0];
-        if (!cover.caption && coverCaption) cover.caption = coverCaption;
+        if (!cover.alt && coverCaption) cover.alt = coverCaption;
         list.unshift(cover);
       }
     }
@@ -84,11 +196,53 @@
   }
 
   function talkAlt(item, photo) {
+    if (photo && photo.alt) return photo.alt;
     if (photo && photo.caption) return photo.caption;
     const bits = [item.nameZh || "Conference"];
     if (item.type) bits.push(item.type);
     return bits.join(" ");
   }
+
+  // —— Nav "More" menu (keyboard accessible) ——
+  (function () {
+    const btn = el("nav-more-btn");
+    const menu = el("nav-more-menu");
+    if (!btn || !menu) return;
+    const links = Array.prototype.slice.call(menu.querySelectorAll("a"));
+    function isOpen() { return !menu.hidden; }
+    function open(focusFirst) {
+      menu.hidden = false;
+      btn.setAttribute("aria-expanded", "true");
+      if (focusFirst && links.length) links[0].focus();
+    }
+    function close(returnFocus) {
+      menu.hidden = true;
+      btn.setAttribute("aria-expanded", "false");
+      if (returnFocus) btn.focus();
+    }
+    btn.addEventListener("click", function () {
+      if (isOpen()) close(false); else open(false);
+    });
+    btn.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowDown") { e.preventDefault(); open(true); }
+      if (e.key === "Escape" && isOpen()) { e.preventDefault(); close(true); }
+    });
+    menu.addEventListener("keydown", function (e) {
+      const i = links.indexOf(document.activeElement);
+      if (e.key === "Escape") { e.preventDefault(); close(true); }
+      else if (e.key === "ArrowDown") { e.preventDefault(); links[(i + 1) % links.length].focus(); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); links[(i - 1 + links.length) % links.length].focus(); }
+      else if (e.key === "Home") { e.preventDefault(); links[0].focus(); }
+      else if (e.key === "End") { e.preventDefault(); links[links.length - 1].focus(); }
+      else if (e.key === "Tab") { close(false); }
+    });
+    menu.addEventListener("click", function (e) {
+      if (e.target.closest("a")) close(false);
+    });
+    document.addEventListener("click", function (e) {
+      if (isOpen() && !e.target.closest(".nav-more")) close(false);
+    });
+  })();
 
   // —— Hero ——
   const avatar = el("avatar");
@@ -111,6 +265,20 @@
     document.title = (C.nameZh || "Hong Heting") + " · Academic Homepage";
   }
 
+  // —— Featured research ——
+  (function () {
+    const box = el("featured-research");
+    const f = C.featuredResearch;
+    if (!box || !f || !f.text) return;
+    text(el("featured-text"), f.text);
+    const link = el("featured-link");
+    if (link && f.url) {
+      link.href = f.url;
+      link.textContent = f.linkLabel || "Read the paper";
+    }
+    box.hidden = false;
+  })();
+
   // —— Research ——
   const interestRoot = el("interest-list");
   if (interestRoot && Array.isArray(C.researchInterests)) {
@@ -123,6 +291,19 @@
       card.querySelector("h3").textContent = item.titleZh || "";
       card.querySelector(".en-label").textContent = item.titleEn || "";
       card.querySelector("p").textContent = item.descZh || "";
+      if (item.link && item.link.href) {
+        const more = document.createElement("p");
+        more.className = "interest-link";
+        const a = document.createElement("a");
+        a.href = item.link.href;
+        a.textContent = item.link.label || "Related work";
+        if (/^https?:\/\//i.test(item.link.href)) {
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+        }
+        more.appendChild(a);
+        card.appendChild(more);
+      }
       interestRoot.appendChild(card);
     });
   }
@@ -162,6 +343,7 @@
     C.publications.forEach(function (p) {
       const li = document.createElement("li");
       li.className = "pub-item";
+      if (p.id) li.id = p.id;
 
       const year = document.createElement("div");
       year.className = "year";
@@ -175,7 +357,7 @@
 
       const authors = document.createElement("p");
       authors.className = "authors";
-      authors.textContent = p.authors || "";
+      renderAuthors(authors, p.authors || "", p.marks);
       li.appendChild(authors);
 
       const venue = document.createElement("p");
@@ -185,15 +367,25 @@
 
       const links = document.createElement("div");
       links.className = "pub-links";
+      const seenUrls = {};
+      function addPubLink(url, label) {
+        if (!url) return;
+        const key = String(url).trim().replace(/\/$/, "").toLowerCase();
+        if (seenUrls[key]) return; // one link per final URL
+        seenUrls[key] = true;
+        const a = document.createElement("a");
+        a.href = url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = label;
+        links.appendChild(a);
+      }
       if (p.doi) {
         if (isLinkableDoi(p.doi)) {
-          const a = document.createElement("a");
           const doi = p.doi.trim();
-          a.href = /^https?:\/\//i.test(doi) ? doi : "https://doi.org/" + doi;
-          a.target = "_blank";
-          a.rel = "noopener noreferrer";
-          a.textContent = "DOI";
-          links.appendChild(a);
+          const doiUrl = /^https?:\/\//i.test(doi) ? doi : "https://doi.org/" + doi;
+          const doiLabel = /^https?:\/\//i.test(doi) ? "DOI" : "DOI: " + doi;
+          addPubLink(doiUrl, doiLabel);
         } else {
           const span = document.createElement("span");
           span.className = "is-pending";
@@ -201,22 +393,8 @@
           links.appendChild(span);
         }
       }
-      if (p.pdf) {
-        const a = document.createElement("a");
-        a.href = p.pdf;
-        a.target = "_blank";
-        a.rel = "noopener noreferrer";
-        a.textContent = "PDF";
-        links.appendChild(a);
-      }
-      if (p.link) {
-        const a = document.createElement("a");
-        a.href = p.link;
-        a.target = "_blank";
-        a.rel = "noopener noreferrer";
-        a.textContent = "Link";
-        links.appendChild(a);
-      }
+      addPubLink(p.pdf, "PDF");
+      addPubLink(p.link, "Link");
       if (links.childNodes.length) li.appendChild(links);
 
       if (p.note) {
@@ -250,7 +428,10 @@
 
       const meta = document.createElement("p");
       meta.className = "authors";
-      meta.appendChild(document.createTextNode("Chinese patent"));
+      // Kind code in the number itself: A = application published, B/U/S = granted.
+      const kind = (p.number || "").trim().slice(-1).toUpperCase();
+      const status = kind === "A" ? "Application published" : "Granted";
+      meta.appendChild(document.createTextNode("Chinese patent · " + status));
       if (p.number) {
         meta.appendChild(document.createTextNode(" · "));
         const link = typeof p.link === "string" ? p.link.trim() : "";
@@ -270,15 +451,35 @@
 
       patentRoot.appendChild(li);
     });
+    setupShowAll({
+      items: Array.prototype.slice.call(patentRoot.children),
+      visible: 3,
+      totalLabel: "Show all " + C.patents.length + " patents",
+      mount: el("patent-more"),
+    });
   }
 
   // —— Conferences & talks ——
   const talkRoot = el("talk-list");
   if (talkRoot && Array.isArray(C.conferences)) {
     talkRoot.innerHTML = "";
+    const academicList = document.createElement("div");
+    academicList.className = "talk-list";
+    const techWrap = document.createElement("div");
+    const techHeading = document.createElement("h3");
+    techHeading.className = "subsection-title";
+    techHeading.textContent = "Tech events";
+    const techList = document.createElement("div");
+    techList.className = "talk-list";
+    techWrap.appendChild(techHeading);
+    techWrap.appendChild(techList);
+    talkRoot.appendChild(academicList);
+    talkRoot.appendChild(techWrap);
+    const academicCards = [];
     C.conferences.forEach(function (item) {
       const card = document.createElement("article");
       card.className = "talk-card";
+      if (item.id) card.id = "conf-" + item.id;
       const photos = normalizeTalkPhotos(item);
 
       if (!photos.length) {
@@ -301,8 +502,7 @@
         figure.appendChild(gallery);
 
         const cap = document.createElement("figcaption");
-        cap.hidden = !photos[0].caption;
-        cap.textContent = photos[0].caption || "";
+        cap.hidden = true;
         figure.appendChild(cap);
         media.appendChild(figure);
         card.appendChild(media);
@@ -338,8 +538,7 @@
           const photo = photos[index];
           img.alt = talkAlt(item, photo);
           if (img.getAttribute("src") !== photo.src) img.src = photo.src;
-          cap.hidden = !photo.caption;
-          cap.textContent = photo.caption || "";
+          cap.hidden = true;
           thumbs.forEach(function (btn, i) {
             const on = i === index;
             btn.classList.toggle("is-active", on);
@@ -374,7 +573,7 @@
           btn.type = "button";
           btn.className = "talk-thumb" + (i === 0 ? " is-active" : "");
           btn.setAttribute("aria-pressed", i === 0 ? "true" : "false");
-          btn.setAttribute("aria-label", photo.caption || talkAlt(item, photo));
+          btn.setAttribute("aria-label", talkAlt(item, photo));
           const timg = document.createElement("img");
           timg.alt = "";
           timg.src = photo.src;
@@ -464,7 +663,7 @@
 
         const rel = item.relatedPaper;
         const cite = document.createElement("a");
-        cite.href = "#publications";
+        cite.href = (typeof rel === "object" && rel.anchor) || "#publications";
         if (typeof rel === "string") {
           cite.textContent = rel;
           related.appendChild(cite);
@@ -477,21 +676,25 @@
           cite.textContent = bits.join(", ");
           related.appendChild(cite);
 
-          if (isLinkableDoi(rel.doi)) {
-            const doiLink = document.createElement("a");
-            const doi = rel.doi.trim();
-            doiLink.href = /^https?:\/\//i.test(doi) ? doi : "https://doi.org/" + doi;
-            doiLink.target = "_blank";
-            doiLink.rel = "noopener noreferrer";
-            doiLink.textContent = "DOI";
-            related.appendChild(doiLink);
-          }
         }
         body.appendChild(related);
       }
 
       card.appendChild(body);
-      talkRoot.appendChild(card);
+      if (item.category === "tech") {
+        techList.appendChild(card);
+      } else {
+        academicList.appendChild(card);
+        academicCards.push(card);
+      }
+    });
+    if (!techList.children.length) techWrap.hidden = true;
+    setupShowAll({
+      items: academicCards,
+      visible: 3,
+      totalLabel: "Show all " + C.conferences.length + " conferences & events",
+      mount: el("talk-more"),
+      extra: techList.children.length ? [techWrap] : [],
     });
   }
 
@@ -547,6 +750,12 @@
       const name = document.createElement("li");
       name.textContent = item.nameZh;
       names.appendChild(name);
+    });
+    setupShowAll({
+      items: Array.prototype.slice.call(awardRoot.children),
+      visible: 3,
+      totalLabel: "Show all " + awards.length + " honors & awards",
+      mount: el("award-more"),
     });
   }
 
@@ -647,6 +856,11 @@
   }
   text(el("contact-location"), contact.location || "");
 
+  const emailAltLink = el("contact-email-alt");
+  if (emailAltLink && contact.emailAlt) {
+    emailAltLink.href = "mailto:" + contact.emailAlt;
+    emailAltLink.textContent = contact.emailAlt;
+  }
   const phoneLink = el("contact-phone");
   const phoneItem = el("contact-phone-item");
   if (phoneLink) {
@@ -677,10 +891,38 @@
   setHref(x, contact.x, true);
   setHref(youtube, contact.youtube, true);
   setHref(cvBtn, contact.cv, true);
+  const heroEmail = el("hero-email");
+  if (heroEmail && contact.email) heroEmail.href = "mailto:" + contact.email;
+  setHref(el("hero-scholar"), contact.scholar, true);
+  setHref(el("hero-cv"), contact.cv, true);
+
+  // —— Service & outreach roles ——
+  const serviceRoot = el("service-list");
+  if (serviceRoot && Array.isArray(C.serviceOutreach)) {
+    serviceRoot.innerHTML = "";
+    C.serviceOutreach.forEach(function (role) {
+      const li = document.createElement("li");
+      li.textContent = role;
+      serviceRoot.appendChild(li);
+    });
+  }
 
   // 联系区不再生成「待补充」提示；没有链接的按钮已由 setHref 隐藏
 
-  text(el("footer-note"), C.footerNote || "");
+  (function () {
+    const footerTools = el("footer-tools");
+    if (!footerTools || !Array.isArray(C.tools)) return;
+    footerTools.innerHTML = "";
+    C.tools.forEach(function (tool, i) {
+      if (i > 0) footerTools.appendChild(document.createTextNode(" · "));
+      const a = document.createElement("a");
+      a.href = tool.url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = tool.name;
+      footerTools.appendChild(a);
+    });
+  })();
   const yearEl = el("footer-year");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
@@ -695,7 +937,7 @@
       const head = document.createElement("div");
       head.className = "tool-card-head";
 
-      const name = document.createElement("h3");
+      const name = document.createElement("h2");
       name.textContent = tool.name || "";
       head.appendChild(name);
 
@@ -713,19 +955,43 @@
       desc.textContent = tool.description || "";
       card.appendChild(desc);
 
+      if (tool.details) {
+        const details = document.createElement("details");
+        details.className = "tool-details";
+        const summary = document.createElement("summary");
+        summary.textContent = "Details";
+        const body = document.createElement("p");
+        body.textContent = tool.details;
+        details.appendChild(summary);
+        details.appendChild(body);
+        card.appendChild(details);
+      }
+
       if (tool.url) {
+        const row = document.createElement("div");
+        row.className = "tool-action-row";
         const action = document.createElement("a");
         action.className = "btn btn-primary";
         action.href = tool.url;
         action.target = "_blank";
-        action.rel = "noopener";
+        action.rel = "noopener noreferrer";
         action.textContent = tool.button || "Open";
-        card.appendChild(action);
+        row.appendChild(action);
+        if (tool.accessNote) {
+          const note = document.createElement("span");
+          note.className = "tool-access-note";
+          note.textContent = tool.accessNote;
+          row.appendChild(note);
+        }
+        card.appendChild(row);
       }
 
       toolRoot.appendChild(card);
     });
   }
+
+  revealHashTarget(true);
+  window.addEventListener("hashchange", revealHashTarget);
 
   const toolsNote = el("tools-note");
   if (toolsNote) {
