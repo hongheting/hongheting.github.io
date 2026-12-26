@@ -69,17 +69,45 @@
     }
     btn.addEventListener("click", function () {
       var collapsing = expanded;
-      var prevTop = collapsing ? btn.getBoundingClientRect().top : null;
-      expanded = !expanded;
-      apply();
-      if (collapsing) {
-        requestAnimationFrame(function () {
-          if (!btn.isConnected) return;
-          btn.focus({ preventScroll: true });
-          var delta = btn.getBoundingClientRect().top - prevTop;
-          if (Math.abs(delta) > 1) window.scrollBy({ top: delta, behavior: "instant" });
-        });
+      if (!collapsing) {
+        expanded = true;
+        apply();
+        return;
       }
+      // Collapse synchronously and compensate in the same frame.
+      // The old code compensated inside requestAnimationFrame: by then
+      // the browser's scroll anchoring had already (partially) adjusted
+      // scrollY for the removed height, so the measured delta was wrong
+      // (double compensation), and behavior:"instant" is not supported
+      // everywhere — where it falls back to the CSS scroll-behavior:
+      // smooth, the animated scrollBy fought the anchoring adjustment
+      // and the button ended up above the viewport.
+      var prevTop = btn.getBoundingClientRect().top;
+      var root = document.documentElement;
+      var prevAnchor = document.body ? document.body.style.overflowAnchor : "";
+      var prevBehavior = root.style.scrollBehavior;
+      // Suppress scroll anchoring so only our compensation moves scrollY.
+      if (document.body) document.body.style.overflowAnchor = "none";
+      expanded = false;
+      apply();
+      // Force layout, then restore the button's viewport position.
+      var delta = btn.getBoundingClientRect().top - prevTop;
+      if (Math.abs(delta) > 1) {
+        root.style.scrollBehavior = "auto";
+        try {
+          window.scrollBy({ top: delta, behavior: "instant" });
+        } catch (e) {
+          window.scrollBy(0, delta);
+        }
+        root.style.scrollBehavior = prevBehavior;
+      }
+      btn.focus({ preventScroll: true });
+      // Re-enable anchoring after the next paint, once layout is stable.
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          if (document.body) document.body.style.overflowAnchor = prevAnchor;
+        });
+      });
     });
     opts.mount.appendChild(btn);
     apply();
