@@ -68,8 +68,18 @@
       btn.textContent = expanded ? "Show fewer" : opts.totalLabel;
     }
     btn.addEventListener("click", function () {
+      var collapsing = expanded;
+      var prevTop = collapsing ? btn.getBoundingClientRect().top : null;
       expanded = !expanded;
       apply();
+      if (collapsing) {
+        requestAnimationFrame(function () {
+          if (!btn.isConnected) return;
+          btn.focus({ preventScroll: true });
+          var delta = btn.getBoundingClientRect().top - prevTop;
+          if (Math.abs(delta) > 1) window.scrollBy({ top: delta, behavior: "instant" });
+        });
+      }
     });
     opts.mount.appendChild(btn);
     apply();
@@ -270,7 +280,7 @@
     const box = el("featured-research");
     const f = C.featuredResearch;
     if (!box || !f || !f.text) return;
-    text(el("featured-text"), f.text);
+    el("featured-text").innerHTML = f.text.replace(/304L-10Cu/g, '<span class="nowrap">304L-10Cu</span>');
     const link = el("featured-link");
     if (link && f.url) {
       link.href = f.url;
@@ -492,6 +502,7 @@
         figure.className = "talk-photo";
         const img = document.createElement("img");
         img.alt = talkAlt(item, photos[0]);
+        img.loading = "lazy"; img.decoding = "async"; img.width = 640; img.height = 480;
         figure.appendChild(img);
 
         const gallery = document.createElement("div");
@@ -575,7 +586,7 @@
           btn.setAttribute("aria-pressed", i === 0 ? "true" : "false");
           btn.setAttribute("aria-label", talkAlt(item, photo));
           const timg = document.createElement("img");
-          timg.alt = "";
+          timg.alt = ""; timg.loading = "lazy"; timg.decoding = "async"; timg.width = 96; timg.height = 72;
           timg.src = photo.src;
           timg.addEventListener("error", function () {
             markFailed(i);
@@ -915,12 +926,19 @@
     footerTools.innerHTML = "";
     C.tools.forEach(function (tool, i) {
       if (i > 0) footerTools.appendChild(document.createTextNode(" · "));
-      const a = document.createElement("a");
-      a.href = tool.url;
-      a.target = "_blank";
-      a.rel = "noopener noreferrer";
-      a.textContent = tool.name;
-      footerTools.appendChild(a);
+      if (tool.status) {
+        const span = document.createElement("span");
+        span.textContent = tool.name + " (maintenance)";
+        span.setAttribute("aria-disabled", "true");
+        footerTools.appendChild(span);
+      } else {
+        const a = document.createElement("a");
+        a.href = tool.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = tool.name;
+        footerTools.appendChild(a);
+      }
     });
   })();
   const yearEl = el("footer-year");
@@ -970,13 +988,26 @@
       if (tool.url) {
         const row = document.createElement("div");
         row.className = "tool-action-row";
-        const action = document.createElement("a");
-        action.className = "btn btn-primary";
-        action.href = tool.url;
-        action.target = "_blank";
-        action.rel = "noopener noreferrer";
-        action.textContent = tool.button || "Open";
-        row.appendChild(action);
+        if (tool.status) {
+          const action = document.createElement("span");
+          action.className = "btn btn-disabled";
+          action.setAttribute("aria-disabled", "true");
+          action.textContent = "Under maintenance";
+          row.appendChild(action);
+          const contact = document.createElement("a");
+          contact.className = "btn";
+          contact.href = "mailto:" + (C.profile.email || "");
+          contact.textContent = "Contact";
+          row.appendChild(contact);
+        } else {
+          const action = document.createElement("a");
+          action.className = "btn btn-primary";
+          action.href = tool.url;
+          action.target = "_blank";
+          action.rel = "noopener noreferrer";
+          action.textContent = tool.button || "Open";
+          row.appendChild(action);
+        }
         if (tool.accessNote) {
           const note = document.createElement("span");
           note.className = "tool-access-note";
