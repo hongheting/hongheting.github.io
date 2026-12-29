@@ -55,7 +55,7 @@ window.SITE_CONTENT = {
       titleZh: "CA@MSiO₂ Gradient Coatings",
       titleEn: "",
       descZh: "Design and fabrication of gradient-structured functional coatings, evaluation of their antifouling performance, and the relationship between coating structure and antifouling effect.",
-      link: { href: UVC_ULTRASOUND_URL, label: "Related tool: UV-C & Ultrasound Workbench" },
+      link: { href: "https://simulator.jassyhong.top/#calc-3a", label: "Related tool: Active inventory calculator" },
     },
     {
       titleZh: "UV-C & Ultrasound Synergy",
@@ -514,7 +514,7 @@ window.SITE_CONTENT = {
     {
       name: "MarineCoatSim",
       description:
-        "Compare antifouling coatings using laboratory data, route conditions and published evidence. Available in English and Chinese. Simulation \u2260 measurement \u2014 every value carries an honesty label (measured / manufacturer-stated / literature bound / model estimate), and estimates are never presented as measurements.",
+        "Check whether a dry film contains enough accessible biocide for a specified demand, then compare copper-loss estimates from recovered films. Backed by laboratory data, route conditions and published evidence. Available in English and Chinese. Simulation \u2260 measurement \u2014 every value carries an honesty label (measured / manufacturer-stated / literature bound / model estimate), and estimates are never presented as measurements.",
       details:
         "A local-first evidence dashboard for antifouling coatings: a laboratory proxy table (Track A), route-based relative fouling pressure (Track B) and an evidence shortlist (Track C), plus published literature bounds, commercial catalogues and industry news.",
       button: "Open simulator",
